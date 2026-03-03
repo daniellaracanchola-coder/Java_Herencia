@@ -1,0 +1,34 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package com.mycompany.herencia;
+
+/**
+ *
+ * @author danie
+ */
+public class Deportivo extends PadreVehiculo {
+    private final boolean descapotable;
+
+    public Deportivo(String marca, int modelo, int puertas, int asientos, String color, String interior, boolean clima, int transmision, char combustible, boolean descapotable) {
+        super(marca, modelo, puertas, asientos, color, interior, clima, transmision, combustible); // Uso de super
+        this.descapotable = descapotable;
+    }
+
+    public void setCapote() {
+        if (descapotable) {
+            System.out.println("Descapotable");
+        } else {
+            System.out.println("No descapotable");
+        }
+    }
+
+    public void subirBajar(boolean cap) {
+        if (descapotable) {
+            System.out.println(cap ? "Con capote arriba" : "Con capote abajo");
+        } else {
+            System.out.println("Este vehiculo no es descapotable");
+        }
+    }
+}

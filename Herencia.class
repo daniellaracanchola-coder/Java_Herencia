@@ -1,0 +1,42 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ */
+
+package com.mycompany.herencia;
+
+/**
+ *
+ * @author danie
+ */
+import java.util.Scanner;
+
+public class Herencia {
+    public static void main(String[] args) {
+        // Creamos un sedan, que es un objeto de la clase PadreVehiculo
+        PadreVehiculo sedan = new PadreVehiculo("Toyota", 2022, 4, 5, "Gris", "Cuero", true, 6, 'G');
+        System.out.println("\nDatos de tu coche sedan:");
+        sedan.getDatos(); // Llamada al metodo que muestra los datos del sedan
+
+        // Solicitar al usuario que ingrese la carga para la camioneta
+        Scanner scanner = new Scanner(System.in);
+        System.out.println("\nIngrese la carga de la camioneta en kgs:");
+        float carga = scanner.nextFloat(); // Ingresar la carga por teclado
+
+        // Creamos una camioneta y pasamos los valores necesarios al constructor
+        Camioneta camioneta = new Camioneta("Chevrolet", 2021, 2, 5, "Rojo", "Piel", true, 5, 'G', 2, true);
+        System.out.println("\nDatos de tu camioneta:");
+        camioneta.getDatos(); // Llamada al metodo que muestra los datos de la camioneta
+        camioneta.mostrarInfoExtra(); // Mostrar informacion extra de la camioneta (plazas extra y pantalla)
+        camioneta.cargar(carga); // Llamar al metodo cargar para verificar si la carga esta dentro del limite
+
+        // Creamos un coche deportivo y mostramos sus datos
+        Deportivo ferrari = new Deportivo("Ferrari", 2023, 2, 2, "Azul", "Tela", true, 7, 'G', true);
+        System.out.println("\nDatos de tu coche deportivo:");
+        ferrari.getDatos(); // Llamada al metodo para mostrar los datos del deportivo
+        ferrari.setCapote(); // Mostrar si el coche es descapotable
+        ferrari.subirBajar(false); // Verificar si el capote esta arriba o abajo
+
+        scanner.close(); // Cerrar el scanner para evitar posibles fugas de memoria
+    }
+}
+
